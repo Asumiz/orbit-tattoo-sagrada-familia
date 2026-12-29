@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sagrada Família Concept 011 — Protótipo Orbit</title><style>:root{--bg:#f7f3ec;--card:#fff;--ink:#191919;--muted:#6b6257;--line:#e3d9c8;--dark:#141210;--accent:#b8912f;--accent2:#8a6d1f;--onaccent:#fff;--soft:#f3ead6;--font:Georgia,'Times New Roman',serif;--display:Georgia,'Times New Roman',serif;--case:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5}
+img{max-width:100%;display:block}a{color:var(--accent)}
+.top{background:#111;color:#fff;text-align:center;font-size:.82rem;padding:.55rem 1rem}
+.hero{position:relative;background:var(--dark);color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero-in{position:relative;max-width:980px;margin:auto;padding:2.2rem 1.1rem 1.6rem;display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
+.logo{width:118px;height:118px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);background:#fff;flex:0 0 auto}
+.hero h1{font-family:var(--display);font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.05;margin:.1rem 0;text-transform:var(--case)}
+.hero p{margin:.25rem 0;opacity:.95}.badge{display:inline-block;background:var(--accent);color:var(--onaccent);font-weight:700;padding:.2rem .7rem;border-radius:999px;font-size:.85rem}
+nav{position:sticky;top:0;z-index:5;background:var(--dark);display:flex;gap:.4rem;overflow-x:auto;padding:.55rem .7rem}
+nav button{flex:1 0 auto;border:1px solid #ffffff44;background:transparent;color:#fff;padding:.6rem .9rem;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+nav button.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+main{max-width:980px;margin:auto;padding:1.1rem}
+section.tab{display:none}section.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem;margin:0 0 1rem;box-shadow:0 4px 18px #00000012}
+h2{font-family:var(--display);font-size:1.55rem;margin:.1rem 0 .6rem}h3{margin:.9rem 0 .4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem}
+.gal figure{margin:0}.gal img{width:100%;height:220px;object-fit:cover;border-radius:14px}.gal figcaption{font-size:.85rem;color:var(--muted);padding:.3rem .1rem}
+label{display:block;font-weight:700;margin:.75rem 0 .25rem}input,select,textarea{width:100%;padding:.72rem;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:#111}
+fieldset{border:1px solid var(--line);border-radius:14px;margin:1rem 0;padding:.8rem}legend{font-weight:800;padding:0 .4rem}
+.radio{display:flex;gap:.55rem;align-items:flex-start;font-weight:600;margin:.45rem 0}.radio input{width:auto;margin-top:.3rem}
+.btn{display:inline-block;border:0;background:var(--accent);color:var(--onaccent);font:inherit;font-weight:800;padding:.85rem 1.3rem;border-radius:999px;cursor:pointer;margin:.6rem .4rem .2rem 0}
+.btn.alt{background:var(--dark);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--accent)}
+.muted{color:var(--muted);font-size:.92rem}.ok{background:#e9f7ee;border:1px solid #9fd3ae;color:#14532d;border-radius:14px;padding:1rem;margin-top:1rem}
+.item{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid var(--line);padding:.75rem 0}
+.qty{display:flex;align-items:center;gap:.5rem}.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);background:#fff;font-size:1.1rem;cursor:pointer}
+.price{font-weight:800;color:var(--accent2)}.total{font-size:1.2rem;font-weight:800}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;max-width:460px;margin:1rem 0}
+.stamp{aspect-ratio:1;border:2px dashed var(--muted);border-radius:50%;display:grid;place-items:center;font-size:1.5rem;color:var(--muted);background:#fff}
+.stamp.full{border-style:solid;border-color:var(--accent);background:var(--accent);color:var(--onaccent)}
+@keyframes pop{0%{transform:scale(.4) rotate(-14deg)}60%{transform:scale(1.25) rotate(6deg)}100%{transform:scale(1)}}
+.stamp.pop{animation:pop .55s ease}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left;padding:.55rem;border-bottom:1px solid var(--line);vertical-align:top}
+.bars{display:flex;align-items:flex-end;gap:.6rem;height:190px;padding-top:1rem}
+.bar{flex:1;text-align:center;font-size:.8rem}.bar i{display:block;background:var(--accent);border-radius:8px 8px 0 0;margin:0 auto .35rem;width:72%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}.kpi{background:var(--soft);border-radius:14px;padding:1rem}.kpi b{font-size:1.45rem;display:block}
+.phone{max-width:430px;margin:auto;background:#ece5dd;border-radius:26px;padding:1rem;border:1px solid var(--line)}
+.phone-head{background:#075e54;color:#fff;margin:-1rem -1rem 1rem;padding:1rem;border-radius:26px 26px 0 0;font-weight:800}
+.msg{background:#fff;border-radius:12px;padding:.7rem .85rem;margin:.55rem 0;max-width:88%;box-shadow:0 1px 2px #0002;white-space:pre-wrap}
+.msg.me{background:#dcf8c6;margin-left:auto}.msg small{display:block;color:#777;text-align:right}
+footer{text-align:center;color:var(--muted);padding:1.6rem 1rem;font-size:.9rem}
+.logo-hero{text-align:center;padding:1rem}.logo-hero img{width:170px;height:170px;object-fit:cover;border-radius:50%;margin:auto;border:4px solid var(--accent)}
+@media(max-width:560px){.logo{width:92px;height:92px}.gal img{height:180px}th:nth-child(3),td:nth-child(3){display:none}}
+</style></head><body>
+<div class="top">Protótipo de demonstração Orbit · dados fictícios rotulados · nenhum envio real de WhatsApp</div>
+<header class="hero"><img class="hero-bg" src="assets/capa.jpg" alt=""><div class="hero-in"><img class="logo" src="assets/perfil.jpg" alt="Logo de Sagrada Família Concept 011">
+<div><span class="badge">Tattoo clássica · Barueri</span><h1>Sagrada Família Concept 011</h1><p>Rua Firmo de Oliveira, 11 — Centro, Barueri</p><p>Seg–sáb, 10h–20h · @sagradafamilia011 · WhatsApp público: (11) 97527-2693</p></div></div></header>
+<nav><button class="on" data-tab="cliente">Cliente</button><button data-tab="fidelidade">Fidelidade</button><button data-tab="dono">Dono</button><button data-tab="dashboard">Dashboard de vendas</button><button data-tab="whatsapp">WhatsApp (simulado)</button></nav>
+<main>
+<section class="tab on" id="cliente"><div class="card"><h2>Trabalhos / a casa</h2><div class="gal"><figure><img src="assets/galeria-1.jpg" alt="Tattoo tradicional"><figcaption>Tattoo tradicional — foto real do perfil da casa</figcaption></figure><figure><img src="assets/galeria-2.jpg" alt="Flor de lótus"><figcaption>Flor de lótus — foto real do perfil da casa</figcaption></figure><figure><img src="assets/galeria-3.jpg" alt="Logo ornamentada da casa"><figcaption>Logo ornamentada da casa — foto real do perfil da casa</figcaption></figure></div></div>
+<div class="card"><h2>Peça seu orçamento de tattoo</h2>
+<p class="muted">Em vez de mandar tudo solto no WhatsApp, preencha estruturado: a casa já recebe ideia, estilo, local, tamanho e sala escolhida.</p>
+<form id="form">
+<label>Sua ideia *</label><textarea required name="ideia" rows="2" placeholder="Ex.: águia tradicional com flores"></textarea>
+<div class="grid"><div><label>Estilo</label><select name="estilo"><option>Tradicional / clássica</option><option>Blackwork</option><option>Fine line</option><option>Colorida</option><option>Outro / a definir com o tatuador</option></select></div>
+<div><label>Local do corpo *</label><input required name="local" placeholder="Ex.: antebraço esquerdo"></div>
+<div><label>Tamanho aproximado (cm) *</label><input required name="tamanho" type="number" min="1" max="100" placeholder="Ex.: 12"></div>
+<div><label>Data preferida da sessão</label><input name="data" type="date"></div>
+<div><label>Horário</label><select name="hora"><option>10h</option><option>13h</option><option>15h</option><option>17h</option><option>19h</option></select></div></div>
+<label>Referências / descrição detalhada</label><textarea name="refs" rows="2" placeholder="Descreva referências, cores, o que evitar…"></textarea>
+<fieldset><legend>Escolha a sala</legend>
+<label class="radio"><input type="radio" name="sala" value="Área PRIME" checked> Área PRIME</label>
+<label class="radio"><input type="radio" name="sala" value="Sala LOUNGE (compartilhada)"> Sala LOUNGE (compartilhada)</label>
+<label class="radio"><input type="radio" name="sala" value="Sala PRIVADA"> Sala PRIVADA</label>
+<label class="radio"><input type="radio" name="sala" value="Sala ARTE"> Sala ARTE</label></fieldset>
+<div class="grid"><div><label>Seu nome *</label><input required name="nome"></div>
+<div><label>Seu WhatsApp *</label><input required name="whats" inputmode="tel" placeholder="(11) 9xxxx-xxxx"></div></div>
+<button class="btn" type="submit">Enviar orçamento (simulado)</button><div id="res"></div></form></div>
+</section>
+<section class="tab" id="fidelidade"><div class="card"><h2>Cartão fidelidade</h2>
+<p><strong>Benefício:</strong> ao completar 8 selos, flash / sessão pequena ou retoque grátis (benefício de exemplo, a casa define).</p><p class="muted">Benefício de exemplo, a casa define as regras finais. Cada atendimento/pedido confirmado nesta demo ganha 1 selo.</p>
+<div class="stamps" id="stamps"></div><p id="selosTxt"></p>
+<button class="btn ghost" onclick="document.querySelector('[data-tab=cliente]').click()">Fazer um pedido / orçamento</button></div></section>
+<section class="tab" id="dono"><div class="card"><h2>Painel do dono</h2><p class="muted">Área operacional da casa. Registros abaixo são fictícios (demonstração), exceto os que você criar agora nesta página.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Cliente / pedido</th><th>Detalhe</th><th>Status</th></tr></thead><tbody id="donoBody"><tr><td>Cliente A (fictício)</td><td>Orçamento: tradicional, antebraço, 12cm · Sala PRIVADA</td><td>Aguardando resposta</td></tr><tr><td>Cliente B (fictício)</td><td>Sessão agendada · Área PRIME · 15h</td><td>Confirmada</td></tr><tr><td>Cliente C (fictício)</td><td>Sessão agendada · Sala ARTE · 17h</td><td>Confirmada</td></tr></tbody></table></div>
+<h3>Agenda de sessões / salas (fictício)</h3><ul><li>Área PRIME — 15h ocupada, 17h livre</li><li>Sala LOUNGE — livre hoje</li><li>Sala PRIVADA — orçamento aguardando</li><li>Sala ARTE — 17h ocupada</li></ul>
+<h3>Fidelidade — validar</h3><p>Cliente da demo está perto do prêmio (fictício). Ao validar, o selo é carimbado no cartão.</p>
+<button class="btn" id="validar">Validar atendimento/pedido e carimbar selo</button> <span id="validado" class="muted"></span>
+<h3>Clientes perto do prêmio (fictício)</h3><ul><li>Cliente A — 7 de 8 selos</li><li>Cliente B — 6 de 8 selos</li><li>Cliente C — 6 de 8 selos</li></ul></div></section>
+<section class="tab" id="dashboard"><div class="card"><h2>Dashboard de vendas — só do dono</h2>
+<p class="muted">Números fictícios de demonstração, separados do painel operacional.</p>
+<div class="kpis"><div class="kpi"><span>Orçamentos na semana</span><b>23</b></div><div class="kpi"><span>Sessões fechadas</span><b>11</b></div><div class="kpi"><span>Ticket médio (fictício)</span><b>R$ 450</b></div><div class="kpi"><span>Salas ocupadas hoje</span><b>3 de 4</b></div></div>
+<h3>Orçamentos por dia (fictício)</h3><div class="bars"><div class="bar"><b>3</b><i style="height:60px"></i>Seg</div><div class="bar"><b>4</b><i style="height:80px"></i>Ter</div><div class="bar"><b>2</b><i style="height:40px"></i>Qua</div><div class="bar"><b>5</b><i style="height:100px"></i>Qui</div><div class="bar"><b>6</b><i style="height:120px"></i>Sex</div><div class="bar"><b>3</b><i style="height:60px"></i>Sáb</div></div></div></section>
+<section class="tab" id="whatsapp"><div class="card"><h2>WhatsApp simulado</h2>
+<p class="muted">Prévia de como as mensagens chegariam. <strong>Nada é enviado de verdade</strong> — o número público da casa é (11) 97527-2693.</p>
+<div class="phone"><div class="phone-head">Sagrada Família Concept 011<br><small>online · demonstração</small></div><div id="chat">
+<div class="msg">Olá! 👋 Esta é uma prévia simulada do atendimento pelo link. Faça um pedido/orçamento na aba Cliente e veja a mensagem aparecer aqui.<small>agora · simulado</small></div>
+</div></div></div></section>
+</main><footer>Protótipo Orbit — demonstração · Sagrada Família Concept 011 · dados fictícios, nenhum envio real.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('section.tab').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})});
+let selos=5;const META=8;
+function renderSelos(pop){const box=$('#stamps');box.innerHTML='';for(let i=0;i<META;i++){const d=document.createElement('div');d.className='stamp'+(i<selos?' full':'')+(pop&&i===selos-1?' pop':'');d.textContent=i<selos?'★':'☆';box.appendChild(d)}
+$('#selosTxt').textContent=selos>=META?'Cartão completo! Benefício liberado na demonstração 🎉':`Você tem ${selos} de ${META} selos — faltam ${META-selos} para o benefício.`}
+function ganhaSelo(){if(selos<META){selos++;renderSelos(true)}}
+function wa(texto,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerHTML='';d.append(document.createTextNode(texto));const s=document.createElement('small');s.textContent='agora · simulado';d.appendChild(s);$('#chat').appendChild(d)}
+function addDono(titulo,detalhe){const tr=document.createElement('tr');[titulo,detalhe,'Novo (demo)'].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.appendChild(td)});$('#donoBody').prepend(tr)}
+renderSelos(false);
+
+document.querySelector('#form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+const txt=`Novo orçamento — ${f.get('nome')}\nIdeia: ${f.get('ideia')}\nEstilo: ${f.get('estilo')} · ${f.get('local')} · ${f.get('tamanho')} cm\nSala: ${f.get('sala')}\nSessão: ${f.get('data')||'a combinar'} às ${f.get('hora')}\nRefs: ${f.get('refs')||'—'}\nWhatsApp do cliente: ${f.get('whats')}`;
+addDono(f.get('nome')+' — orçamento',`${f.get('estilo')}, ${f.get('local')}, ${f.get('tamanho')}cm · ${f.get('sala')} · ${f.get('data')||'sem data'} ${f.get('hora')}`);
+wa(txt,true);wa(`Recebido, ${f.get('nome')}! ✅ Orçamento registrado para a ${f.get('sala')}. Confirmamos valor e sessão por aqui e mandamos lembrete antes. (simulado)`);
+ganhaSelo();document.querySelector('#res').innerHTML='<div class="ok"><strong>Orçamento enviado (simulação) ✓</strong><br>Confirmação e lembrete de sessão apareceriam no WhatsApp — veja a prévia na aba WhatsApp. Você ganhou 1 selo de fidelidade ★</div>'};
+
+document.querySelector('#validar').onclick=()=>{ganhaSelo();document.querySelector('#validado').textContent='Selo carimbado ✓ Veja na aba Fidelidade.';wa('⭐ Selo de fidelidade carimbado! Obrigado pela preferência. (simulado)')};
+</script></body></html>
