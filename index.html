@@ -1,111 +1,291 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sagrada Família Concept 011 — Protótipo Orbit</title><style>:root{--bg:#f7f3ec;--card:#fff;--ink:#191919;--muted:#6b6257;--line:#e3d9c8;--dark:#141210;--accent:#b8912f;--accent2:#8a6d1f;--onaccent:#fff;--soft:#f3ead6;--font:Georgia,'Times New Roman',serif;--display:Georgia,'Times New Roman',serif;--case:none}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5}
-img{max-width:100%;display:block}a{color:var(--accent)}
-.top{background:#111;color:#fff;text-align:center;font-size:.82rem;padding:.55rem 1rem}
-.hero{position:relative;background:var(--dark);color:#fff;overflow:hidden}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
-.hero-in{position:relative;max-width:980px;margin:auto;padding:2.2rem 1.1rem 1.6rem;display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
-.logo{width:118px;height:118px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);background:#fff;flex:0 0 auto}
-.hero h1{font-family:var(--display);font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.05;margin:.1rem 0;text-transform:var(--case)}
-.hero p{margin:.25rem 0;opacity:.95}.badge{display:inline-block;background:var(--accent);color:var(--onaccent);font-weight:700;padding:.2rem .7rem;border-radius:999px;font-size:.85rem}
-nav{position:sticky;top:0;z-index:5;background:var(--dark);display:flex;gap:.4rem;overflow-x:auto;padding:.55rem .7rem}
-nav button{flex:1 0 auto;border:1px solid #ffffff44;background:transparent;color:#fff;padding:.6rem .9rem;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sagrada Família Concept 011 — Protótipo Orbit</title><style>:root{--bg:#f7f3ec;--card:#fff;--ink:#191919;--muted:#6b6257;--line:#e3d9c8;--dark:#141210;--accent:#b8912f;--accent2:#8a6d1f;--onaccent:#fff;--soft:#f3ead6;--font:Georgia,'Times New Roman',serif;--display:Georgia,'Times New Roman',serif;--case:none}
+*{box-sizing:border-box}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5}
+img{max-width:100%;display:block}.top{background:#111;color:#fff;text-align:center;font-size:.8rem;padding:.5rem 1rem}
+.hero{position:relative;background:var(--dark);color:#fff;overflow:hidden}.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.hero-in{position:relative;max-width:1040px;margin:auto;padding:2rem 1.1rem 1.4rem;display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
+.logo{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);background:#fff}
+.hero h1{font-family:var(--display);font-size:clamp(1.8rem,6vw,3rem);line-height:1.05;margin:.1rem 0;text-transform:var(--case)}
+.hero p{margin:.2rem 0}.badge{display:inline-block;background:var(--accent);color:var(--onaccent);font-weight:700;padding:.2rem .7rem;border-radius:999px;font-size:.85rem}
+nav{position:sticky;top:0;z-index:9;background:var(--dark);display:flex;gap:.4rem;overflow-x:auto;padding:.55rem .7rem}
+nav button{flex:1 0 auto;border:1px solid #ffffff44;background:transparent;color:#fff;padding:.6rem .85rem;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
 nav button.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
-main{max-width:980px;margin:auto;padding:1.1rem}
-section.tab{display:none}section.tab.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem;margin:0 0 1rem;box-shadow:0 4px 18px #00000012}
-h2{font-family:var(--display);font-size:1.55rem;margin:.1rem 0 .6rem}h3{margin:.9rem 0 .4rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem}
-.gal figure{margin:0}.gal img{width:100%;height:220px;object-fit:cover;border-radius:14px}.gal figcaption{font-size:.85rem;color:var(--muted);padding:.3rem .1rem}
-label{display:block;font-weight:700;margin:.75rem 0 .25rem}input,select,textarea{width:100%;padding:.72rem;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:#111}
-fieldset{border:1px solid var(--line);border-radius:14px;margin:1rem 0;padding:.8rem}legend{font-weight:800;padding:0 .4rem}
-.radio{display:flex;gap:.55rem;align-items:flex-start;font-weight:600;margin:.45rem 0}.radio input{width:auto;margin-top:.3rem}
-.btn{display:inline-block;border:0;background:var(--accent);color:var(--onaccent);font:inherit;font-weight:800;padding:.85rem 1.3rem;border-radius:999px;cursor:pointer;margin:.6rem .4rem .2rem 0}
-.btn.alt{background:var(--dark);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--accent)}
+main{max-width:1040px;margin:auto;padding:1.1rem 1rem 3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem;margin:0 0 1rem;box-shadow:0 4px 18px #0001}
+h2{font-family:var(--display);font-size:1.5rem;margin:.1rem 0 .5rem;text-transform:var(--case)}h3{margin:.9rem 0 .4rem}
 .muted{color:var(--muted);font-size:.92rem}.ok{background:#e9f7ee;border:1px solid #9fd3ae;color:#14532d;border-radius:14px;padding:1rem;margin-top:1rem}
-.item{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid var(--line);padding:.75rem 0}
-.qty{display:flex;align-items:center;gap:.5rem}.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);background:#fff;font-size:1.1rem;cursor:pointer}
-.price{font-weight:800;color:var(--accent2)}.total{font-size:1.2rem;font-weight:800}
+.err{background:#fdecec;border:1px solid #f0b4b4;color:#7a1616;border-radius:12px;padding:.7rem 1rem;margin-top:.8rem}
+.btn{display:inline-block;border:0;background:var(--accent);color:var(--onaccent);font:inherit;font-weight:800;padding:.75rem 1.2rem;border-radius:999px;cursor:pointer;margin:.5rem .35rem .2rem 0}
+.btn.alt{background:var(--dark);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--accent)}
+.btn.sm{padding:.38rem .75rem;font-size:.85rem}.btn.danger{background:#b3261e;color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap;margin:.5rem 0}.chip{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:.5rem .95rem;font:inherit;font-weight:700;cursor:pointer}
+.chip.on{border-color:var(--accent);background:var(--soft)}
+label{display:block;font-weight:700;margin:.75rem 0 .25rem}input,select,textarea{width:100%;padding:.7rem;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem}.gal figure{margin:0}.gal img{width:100%;height:210px;object-fit:cover;border-radius:14px}.gal figcaption{font-size:.83rem;color:var(--muted);padding:.3rem .1rem}
+.steps{display:flex;gap:.4rem;margin:.6rem 0 1rem}.steps i{flex:1;height:6px;border-radius:99px;background:var(--line)}.steps i.on{background:var(--accent)}
+.slotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.55rem;margin:.6rem 0}
+.slot{border:2px solid var(--line);background:#fff;border-radius:14px;padding:.65rem .4rem;font:inherit;font-weight:800;cursor:pointer;text-align:center}
+.slot small{display:block;font-weight:600;color:var(--muted);font-size:.75rem}.slot.on{border-color:var(--accent);background:var(--soft)}
+.slot.busy{background:#f3e2e2;border-color:#e0b4b4;color:#8a4b4b;cursor:not-allowed}.slot.blocked{background:#e8e8e8;color:#777;cursor:pointer}
+.pill{display:inline-block;padding:.12rem .6rem;border-radius:999px;font-size:.78rem;font-weight:800;background:var(--soft);color:var(--accent2)}
+.pill.green{background:#dff3e4;color:#14532d}.pill.red{background:#fde0e0;color:#8a1616}.pill.amber{background:#fff0cf;color:#7a5410}.pill.blue{background:#dfeaff;color:#17457a}
+.row{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid var(--line);padding:.75rem 0;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}.kpi{background:var(--soft);border-radius:14px;padding:1rem}.kpi b{font-size:1.4rem;display:block}
+.bars{display:flex;align-items:flex-end;gap:.55rem;height:180px;padding-top:1.2rem}.bar{flex:1;text-align:center;font-size:.78rem}.bar i{display:block;background:var(--accent);border-radius:8px 8px 0 0;margin:0 auto .3rem;width:70%;min-height:6px}
+.hbar{margin:.55rem 0}.hbar .track{height:14px;background:var(--soft);border-radius:99px;overflow:hidden}.hbar .fill{height:100%;background:var(--accent);border-radius:99px}
 .stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;max-width:460px;margin:1rem 0}
 .stamp{aspect-ratio:1;border:2px dashed var(--muted);border-radius:50%;display:grid;place-items:center;font-size:1.5rem;color:var(--muted);background:#fff}
 .stamp.full{border-style:solid;border-color:var(--accent);background:var(--accent);color:var(--onaccent)}
-@keyframes pop{0%{transform:scale(.4) rotate(-14deg)}60%{transform:scale(1.25) rotate(6deg)}100%{transform:scale(1)}}
-.stamp.pop{animation:pop .55s ease}
-table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left;padding:.55rem;border-bottom:1px solid var(--line);vertical-align:top}
-.bars{display:flex;align-items:flex-end;gap:.6rem;height:190px;padding-top:1rem}
-.bar{flex:1;text-align:center;font-size:.8rem}.bar i{display:block;background:var(--accent);border-radius:8px 8px 0 0;margin:0 auto .35rem;width:72%}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}.kpi{background:var(--soft);border-radius:14px;padding:1rem}.kpi b{font-size:1.45rem;display:block}
-.phone{max-width:430px;margin:auto;background:#ece5dd;border-radius:26px;padding:1rem;border:1px solid var(--line)}
-.phone-head{background:#075e54;color:#fff;margin:-1rem -1rem 1rem;padding:1rem;border-radius:26px 26px 0 0;font-weight:800}
-.msg{background:#fff;border-radius:12px;padding:.7rem .85rem;margin:.55rem 0;max-width:88%;box-shadow:0 1px 2px #0002;white-space:pre-wrap}
-.msg.me{background:#dcf8c6;margin-left:auto}.msg small{display:block;color:#777;text-align:right}
-footer{text-align:center;color:var(--muted);padding:1.6rem 1rem;font-size:.9rem}
-.logo-hero{text-align:center;padding:1rem}.logo-hero img{width:170px;height:170px;object-fit:cover;border-radius:50%;margin:auto;border:4px solid var(--accent)}
-@media(max-width:560px){.logo{width:92px;height:92px}.gal img{height:180px}th:nth-child(3),td:nth-child(3){display:none}}
-</style></head><body>
-<div class="top">Protótipo de demonstração Orbit · dados fictícios rotulados · nenhum envio real de WhatsApp</div>
-<header class="hero"><img class="hero-bg" src="assets/capa.jpg" alt=""><div class="hero-in"><img class="logo" src="assets/perfil.jpg" alt="Logo de Sagrada Família Concept 011">
-<div><span class="badge">Tattoo clássica · Barueri</span><h1>Sagrada Família Concept 011</h1><p>Rua Firmo de Oliveira, 11 — Centro, Barueri</p><p>Seg–sáb, 10h–20h · @sagradafamilia011 · WhatsApp público: (11) 97527-2693</p></div></div></header>
-<nav><button class="on" data-tab="cliente">Cliente</button><button data-tab="fidelidade">Fidelidade</button><button data-tab="dono">Dono</button><button data-tab="dashboard">Dashboard de vendas</button><button data-tab="whatsapp">WhatsApp (simulado)</button></nav>
-<main>
-<section class="tab on" id="cliente"><div class="card"><h2>Trabalhos / a casa</h2><div class="gal"><figure><img src="assets/galeria-1.jpg" alt="Tattoo tradicional"><figcaption>Tattoo tradicional — foto real do perfil da casa</figcaption></figure><figure><img src="assets/galeria-2.jpg" alt="Flor de lótus"><figcaption>Flor de lótus — foto real do perfil da casa</figcaption></figure><figure><img src="assets/galeria-3.jpg" alt="Logo ornamentada da casa"><figcaption>Logo ornamentada da casa — foto real do perfil da casa</figcaption></figure></div></div>
-<div class="card"><h2>Peça seu orçamento de tattoo</h2>
-<p class="muted">Em vez de mandar tudo solto no WhatsApp, preencha estruturado: a casa já recebe ideia, estilo, local, tamanho e sala escolhida.</p>
-<form id="form">
-<label>Sua ideia *</label><textarea required name="ideia" rows="2" placeholder="Ex.: águia tradicional com flores"></textarea>
-<div class="grid"><div><label>Estilo</label><select name="estilo"><option>Tradicional / clássica</option><option>Blackwork</option><option>Fine line</option><option>Colorida</option><option>Outro / a definir com o tatuador</option></select></div>
-<div><label>Local do corpo *</label><input required name="local" placeholder="Ex.: antebraço esquerdo"></div>
-<div><label>Tamanho aproximado (cm) *</label><input required name="tamanho" type="number" min="1" max="100" placeholder="Ex.: 12"></div>
-<div><label>Data preferida da sessão</label><input name="data" type="date"></div>
-<div><label>Horário</label><select name="hora"><option>10h</option><option>13h</option><option>15h</option><option>17h</option><option>19h</option></select></div></div>
-<label>Referências / descrição detalhada</label><textarea name="refs" rows="2" placeholder="Descreva referências, cores, o que evitar…"></textarea>
-<fieldset><legend>Escolha a sala</legend>
-<label class="radio"><input type="radio" name="sala" value="Área PRIME" checked> Área PRIME</label>
-<label class="radio"><input type="radio" name="sala" value="Sala LOUNGE (compartilhada)"> Sala LOUNGE (compartilhada)</label>
-<label class="radio"><input type="radio" name="sala" value="Sala PRIVADA"> Sala PRIVADA</label>
-<label class="radio"><input type="radio" name="sala" value="Sala ARTE"> Sala ARTE</label></fieldset>
-<div class="grid"><div><label>Seu nome *</label><input required name="nome"></div>
-<div><label>Seu WhatsApp *</label><input required name="whats" inputmode="tel" placeholder="(11) 9xxxx-xxxx"></div></div>
-<button class="btn" type="submit">Enviar orçamento (simulado)</button><div id="res"></div></form></div>
-</section>
-<section class="tab" id="fidelidade"><div class="card"><h2>Cartão fidelidade</h2>
-<p><strong>Benefício:</strong> ao completar 8 selos, flash / sessão pequena ou retoque grátis (benefício de exemplo, a casa define).</p><p class="muted">Benefício de exemplo, a casa define as regras finais. Cada atendimento/pedido confirmado nesta demo ganha 1 selo.</p>
-<div class="stamps" id="stamps"></div><p id="selosTxt"></p>
-<button class="btn ghost" onclick="document.querySelector('[data-tab=cliente]').click()">Fazer um pedido / orçamento</button></div></section>
-<section class="tab" id="dono"><div class="card"><h2>Painel do dono</h2><p class="muted">Área operacional da casa. Registros abaixo são fictícios (demonstração), exceto os que você criar agora nesta página.</p>
-<div style="overflow-x:auto"><table><thead><tr><th>Cliente / pedido</th><th>Detalhe</th><th>Status</th></tr></thead><tbody id="donoBody"><tr><td>Cliente A (fictício)</td><td>Orçamento: tradicional, antebraço, 12cm · Sala PRIVADA</td><td>Aguardando resposta</td></tr><tr><td>Cliente B (fictício)</td><td>Sessão agendada · Área PRIME · 15h</td><td>Confirmada</td></tr><tr><td>Cliente C (fictício)</td><td>Sessão agendada · Sala ARTE · 17h</td><td>Confirmada</td></tr></tbody></table></div>
-<h3>Agenda de sessões / salas (fictício)</h3><ul><li>Área PRIME — 15h ocupada, 17h livre</li><li>Sala LOUNGE — livre hoje</li><li>Sala PRIVADA — orçamento aguardando</li><li>Sala ARTE — 17h ocupada</li></ul>
-<h3>Fidelidade — validar</h3><p>Cliente da demo está perto do prêmio (fictício). Ao validar, o selo é carimbado no cartão.</p>
-<button class="btn" id="validar">Validar atendimento/pedido e carimbar selo</button> <span id="validado" class="muted"></span>
-<h3>Clientes perto do prêmio (fictício)</h3><ul><li>Cliente A — 7 de 8 selos</li><li>Cliente B — 6 de 8 selos</li><li>Cliente C — 6 de 8 selos</li></ul></div></section>
-<section class="tab" id="dashboard"><div class="card"><h2>Dashboard de vendas — só do dono</h2>
-<p class="muted">Números fictícios de demonstração, separados do painel operacional.</p>
-<div class="kpis"><div class="kpi"><span>Orçamentos na semana</span><b>23</b></div><div class="kpi"><span>Sessões fechadas</span><b>11</b></div><div class="kpi"><span>Ticket médio (fictício)</span><b>R$ 450</b></div><div class="kpi"><span>Salas ocupadas hoje</span><b>3 de 4</b></div></div>
-<h3>Orçamentos por dia (fictício)</h3><div class="bars"><div class="bar"><b>3</b><i style="height:60px"></i>Seg</div><div class="bar"><b>4</b><i style="height:80px"></i>Ter</div><div class="bar"><b>2</b><i style="height:40px"></i>Qua</div><div class="bar"><b>5</b><i style="height:100px"></i>Qui</div><div class="bar"><b>6</b><i style="height:120px"></i>Sex</div><div class="bar"><b>3</b><i style="height:60px"></i>Sáb</div></div></div></section>
-<section class="tab" id="whatsapp"><div class="card"><h2>WhatsApp simulado</h2>
-<p class="muted">Prévia de como as mensagens chegariam. <strong>Nada é enviado de verdade</strong> — o número público da casa é (11) 97527-2693.</p>
-<div class="phone"><div class="phone-head">Sagrada Família Concept 011<br><small>online · demonstração</small></div><div id="chat">
-<div class="msg">Olá! 👋 Esta é uma prévia simulada do atendimento pelo link. Faça um pedido/orçamento na aba Cliente e veja a mensagem aparecer aqui.<small>agora · simulado</small></div>
-</div></div></div></section>
-</main><footer>Protótipo Orbit — demonstração · Sagrada Família Concept 011 · dados fictícios, nenhum envio real.</footer>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('section.tab').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})});
-let selos=5;const META=8;
-function renderSelos(pop){const box=$('#stamps');box.innerHTML='';for(let i=0;i<META;i++){const d=document.createElement('div');d.className='stamp'+(i<selos?' full':'')+(pop&&i===selos-1?' pop':'');d.textContent=i<selos?'★':'☆';box.appendChild(d)}
-$('#selosTxt').textContent=selos>=META?'Cartão completo! Benefício liberado na demonstração 🎉':`Você tem ${selos} de ${META} selos — faltam ${META-selos} para o benefício.`}
-function ganhaSelo(){if(selos<META){selos++;renderSelos(true)}}
-function wa(texto,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerHTML='';d.append(document.createTextNode(texto));const s=document.createElement('small');s.textContent='agora · simulado';d.appendChild(s);$('#chat').appendChild(d)}
-function addDono(titulo,detalhe){const tr=document.createElement('tr');[titulo,detalhe,'Novo (demo)'].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.appendChild(td)});$('#donoBody').prepend(tr)}
-renderSelos(false);
-
-document.querySelector('#form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
-const txt=`Novo orçamento — ${f.get('nome')}\nIdeia: ${f.get('ideia')}\nEstilo: ${f.get('estilo')} · ${f.get('local')} · ${f.get('tamanho')} cm\nSala: ${f.get('sala')}\nSessão: ${f.get('data')||'a combinar'} às ${f.get('hora')}\nRefs: ${f.get('refs')||'—'}\nWhatsApp do cliente: ${f.get('whats')}`;
-addDono(f.get('nome')+' — orçamento',`${f.get('estilo')}, ${f.get('local')}, ${f.get('tamanho')}cm · ${f.get('sala')} · ${f.get('data')||'sem data'} ${f.get('hora')}`);
-wa(txt,true);wa(`Recebido, ${f.get('nome')}! ✅ Orçamento registrado para a ${f.get('sala')}. Confirmamos valor e sessão por aqui e mandamos lembrete antes. (simulado)`);
-ganhaSelo();document.querySelector('#res').innerHTML='<div class="ok"><strong>Orçamento enviado (simulação) ✓</strong><br>Confirmação e lembrete de sessão apareceriam no WhatsApp — veja a prévia na aba WhatsApp. Você ganhou 1 selo de fidelidade ★</div>'};
-
-document.querySelector('#validar').onclick=()=>{ganhaSelo();document.querySelector('#validado').textContent='Selo carimbado ✓ Veja na aba Fidelidade.';wa('⭐ Selo de fidelidade carimbado! Obrigado pela preferência. (simulado)')};
+@keyframes pop{0%{transform:scale(.4) rotate(-14deg)}60%{transform:scale(1.25) rotate(6deg)}100%{transform:scale(1)}}.stamp.pop{animation:pop .55s ease}
+.phone{max-width:440px;margin:auto;background:#ece5dd;border-radius:26px;padding:1rem;border:1px solid var(--line)}
+.phone-head{background:#075e54;color:#fff;margin:-1rem -1rem 1rem;padding:.9rem 1rem;border-radius:26px 26px 0 0;font-weight:800}
+.msg{background:#fff;border-radius:12px;padding:.65rem .8rem;margin:.5rem 0;max-width:90%;box-shadow:0 1px 2px #0002;white-space:pre-wrap;animation:pop .3s ease}
+.msg.me{background:#dcf8c6;margin-left:auto}.msg small{display:block;color:#777;text-align:right;font-size:.72rem}
+.quick{display:flex;gap:.45rem;flex-wrap:wrap;margin:.7rem 0}.quick button{border:2px solid #075e54;color:#075e54;background:#fff;border-radius:999px;padding:.5rem .9rem;font:inherit;font-weight:800;cursor:pointer}
+.kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem}.kcol{background:var(--soft);border-radius:16px;padding:.8rem;min-height:120px}
+.kcol h4{margin:.1rem 0 .6rem}.kcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem;margin:0 0 .6rem}
+.item{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid var(--line);padding:.8rem 0}
+.qty{display:flex;align-items:center;gap:.5rem}.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);background:#fff;font-size:1.1rem;cursor:pointer}
+.price{font-weight:800;color:var(--accent2)}.total{font-size:1.25rem;font-weight:800}
+.cartbar{position:sticky;bottom:.7rem;background:var(--dark);color:#fff;border-radius:16px;padding:.9rem 1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;box-shadow:0 8px 24px #0004}
+footer{text-align:center;color:var(--muted);padding:1.4rem 1rem;font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.93rem}th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--line)}
+@media(max-width:560px){.logo{width:88px;height:88px}.gal img{height:170px}}
+</style></head><body><div class="top">Protótipo de demonstração Orbit · dados fictícios rotulados · nenhum envio real de WhatsApp</div><header class="hero"><img class="hero-bg" src="assets/capa.jpg" alt=""><div class="hero-in"><img class="logo" src="assets/perfil.jpg" alt="Logo Sagrada Família Concept 011"><div><span class="badge">Tattoo clássica · Barueri</span><h1>Sagrada Família Concept 011</h1><p>Rua Firmo de Oliveira, 11 — Centro, Barueri</p><p>Seg–sáb, 10h–20h · @sagradafamilia011 · WhatsApp público: (11) 97527-2693</p></div></div></header><div id="nav"></div><main id="app"></main><footer>Protótipo Orbit Agenda/Cardápio · demonstração interativa · valores e registros fictícios, exceto preços/identidade indicados como reais da casa.</footer><script>document.getElementById('nav').innerHTML='';
+const C={"type": "tattoo", "name": "Sagrada Família Concept 011", "short": "Sagrada Família", "tag": "Tattoo clássica · Barueri", "addr": "Rua Firmo de Oliveira, 11 — Centro, Barueri", "hours": "Seg–sáb, 10h–20h", "insta": "@sagradafamilia011", "phone": "(11) 97527-2693", "benefit": "flash / sessão pequena ou retoque grátis", "roomLabel": "Sala", "styles": ["Tradicional / clássica", "Blackwork", "Fine line", "Colorida", "Outro / a definir"], "rooms": ["Área PRIME", "Sala LOUNGE", "Sala PRIVADA", "Sala ARTE"], "times": ["10:00", "13:00", "15:00", "17:00", "19:00"], "galleryTitle": "Trabalhos / a casa", "gallery": [["assets/galeria-1.jpg", "Tattoo tradicional — foto real do perfil da casa"], ["assets/galeria-2.jpg", "Flor de lótus — foto real do perfil da casa"], ["assets/galeria-3.jpg", "Logo ornamentada da casa — foto real do perfil"]], "bookings": [{"id": 1, "name": "Cliente A (fictício)", "style": "Tradicional / clássica", "idea": "Âncora com flores", "body": "antebraço", "size": "12", "room": "Sala PRIVADA", "day": 0, "time": "13:00", "status": "pendente", "price": 450}, {"id": 2, "name": "Cliente B (fictício)", "style": "Blackwork", "idea": "Fechamento de braço — sessão 2", "body": "braço", "size": "30", "room": "Área PRIME", "day": 0, "time": "15:00", "status": "confirmada", "price": 900}, {"id": 3, "name": "Cliente C (fictício)", "style": "Fine line", "idea": "Ramo floral delicado", "body": "costela", "size": "18", "room": "Sala ARTE", "day": 0, "time": "17:00", "status": "confirmada", "price": 600}, {"id": 4, "name": "Cliente D (fictício)", "style": "Colorida", "idea": "Koi no ombro", "body": "ombro", "size": "20", "room": "Sala LOUNGE", "day": 1, "time": "15:00", "status": "confirmada", "price": 750}], "wait": [{"name": "Cliente E (fictício)", "style": "Tradicional / clássica"}], "dash": {"kpis": [["Orçamentos na semana", "23"], ["Sessões fechadas", "11"], ["Ticket médio (fictício)", "R$ 450"], ["Taxa de falta", "4%"], ["Receita da semana (fictícia)", "R$ 4.950"], ["Salas ocupadas hoje", "3 de 4"]], "weekTitle": "Orçamentos por dia (fictício)", "week": [["Seg", 3], ["Ter", 4], ["Qua", 2], ["Qui", 5], ["Sex", 6], ["Sáb", 3]], "topTitle": "Estilos mais pedidos (fictício)", "top": [["Tradicional / clássica", 9, 100], ["Blackwork", 6, 67], ["Fine line", 5, 56], ["Colorida", 3, 33]], "ops": [["Horário de pico", "Sex–sáb, 15h–19h"], ["Sala mais disputada", "PRIVADA"], ["Conversão orçamento→sessão", "48%"], ["Retoques agendados", "3"]], "insight": "Sexta e sábado concentram os pedidos: com a agenda por sala visível, a casa enxerga o gargalo e pode abrir lista de espera só nesses dias, em vez de perder o cliente no direct."}};
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=v=>v==null?'a confirmar':'R$ '+v.toFixed(2).replace('.',',');
+const DAYS=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return{label:i==0?'Hoje':i==1?'Amanhã':d.toLocaleDateString('pt-BR',{weekday:'short'}),date:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}});
+let S={tab:'cliente',stamps:6,stampHist:['Atendimento confirmado (demo)','Atendimento confirmado (demo)'],popStamp:false,
+ bookings:JSON.parse(JSON.stringify(C.bookings||[])),blocks:[],orders:JSON.parse(JSON.stringify(C.orders||[])),
+ wait:JSON.parse(JSON.stringify(C.wait||[])),cart:{},cat:'Todos',search:'',off:{},
+ wiz:{step:1,style:'',idea:'',body:'',size:'',ref:'',room:C.rooms?C.rooms[0]:'',day:1,time:'',name:'',phone:''},
+ ownDay:0,ownRoom:'Todas',manual:null,blockForm:null,lastBooking:null,lastOrder:null,msg:'',err:'',
+ chat:[{from:'loja',text:'Oi! Aqui é a '+C.short+' 👋 Este é o WhatsApp simulado da demonstração. Quando você agenda ou pede pelo link, a confirmação e o lembrete chegam aqui.'}]};
+const pillSt=s=>({'confirmada':'green','pendente':'amber','cancelada':'red','concluida':'blue','Novo':'amber','Preparando':'blue','Pronto':'green','Entregue':'blue','Cancelado':'red'}[s]||'');
+function chat(from,text){S.chat.push({from,text})}
+function stampAdd(why){if(S.stamps<8){S.stamps++;S.popStamp=true;S.stampHist.unshift(why+' — selo carimbado ('+S.stamps+'/8)')} }
+function tabs(){const t=[['cliente','Cliente'],['dono','Dono'],['dash','Dashboard'],['fidelidade','Fidelidade'],['whats','WhatsApp']];
+ return '<nav>'+t.map(x=>'<button class="'+(S.tab==x[0]?'on':'')+'" data-act="tab" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</nav>'}
+function gallery(){if(!C.gallery||!C.gallery.length)return'';return '<div class="card"><h2>'+esc(C.galleryTitle||'A casa')+'</h2><div class="gal">'+C.gallery.map(g=>'<figure><img src="'+g[0]+'" alt=""><figcaption>'+esc(g[1])+'</figcaption></figure>').join('')+'</div></div>'}
+/* ---------- TATTOO CLIENTE ---------- */
+function slotState(room,day,time){const b=S.bookings.find(x=>x.room==room&&x.day==day&&x.time==time&&x.status!='cancelada');
+ if(b)return{st:'busy',b};const bl=S.blocks.find(x=>x.room==room&&x.day==day&&x.time==time);if(bl)return{st:'blocked',bl};return{st:'free'}}
+function wizHTML(){const w=S.wiz;let h='<div class="card"><h2>Orçamento e agendamento pelo link</h2><p class="muted">Estruturado, sem conversa solta perdida no WhatsApp. Passo '+w.step+' de 4.</p><div class="steps">'+[1,2,3,4].map(i=>'<i class="'+(i<=w.step?'on':'')+'"></i>').join('')+'</div>';
+ if(w.step==1){h+='<h3>1 · Sua ideia</h3><label>Estilo</label><div class="chips">'+C.styles.map(s=>'<button class="chip '+(w.style==s?'on':'')+'" data-act="wstyle" data-v="'+esc(s)+'">'+esc(s)+'</button>').join('')+'</div>'
+  +'<label>Descreva a ideia *</label><textarea id="w-idea" rows="3" placeholder="Ex.: leão com coroa, sombreado, olhando pra frente">'+esc(w.idea)+'</textarea>'
+  +'<div class="grid"><div><label>Local do corpo *</label><input id="w-body" value="'+esc(w.body)+'" placeholder="Ex.: antebraço direito"></div>'
+  +'<div><label>Tamanho aproximado (cm) *</label><input id="w-size" type="number" min="1" value="'+esc(w.size)+'" placeholder="Ex.: 15"></div></div>'
+  +'<label>Referências (links ou descrição)</label><textarea id="w-ref" rows="2" placeholder="Cole links de referência ou descreva">'+esc(w.ref)+'</textarea>'
+  +'<label>Foto de referência (pré-visualização na demo)</label><input type="file" accept="image/*" id="w-file"><div id="w-preview"></div>'
+  +'<button class="btn" data-act="wnext1">Continuar → escolher sala e horário</button>'}
+ if(w.step==2){h+='<h3>2 · Sala e horário</h3><label>'+esc(C.roomLabel)+'</label><div class="chips">'+C.rooms.map(r=>'<button class="chip '+(w.room==r?'on':'')+'" data-act="wroom" data-v="'+esc(r)+'">'+esc(r)+'</button>').join('')+'</div>'
+  +'<label>Dia</label><div class="chips">'+DAYS.map((d,i)=>'<button class="chip '+(w.day==i?'on':'')+'" data-act="wday" data-v="'+i+'">'+d.label+' '+d.date+'</button>').join('')+'</div>'
+  +'<label>Horários — '+esc(w.room)+' · '+DAYS[w.day].label+' '+DAYS[w.day].date+'</label><div class="slotgrid">'
+  +C.times.map(t=>{const s=slotState(w.room,w.day,t);return '<button class="slot '+(s.st=='busy'?'busy':s.st=='blocked'?'blocked':'')+' '+(w.time==t?'on':'')+'" '+(s.st=='free'?'data-act="wtime" data-v="'+t+'"':'disabled')+'>'+t+'<small>'+(s.st=='busy'?'ocupado':s.st=='blocked'?'bloqueado':'livre')+'</small></button>'}).join('')+'</div>'
+  +'<button class="btn ghost" data-act="wback" data-v="1">← Voltar</button><button class="btn" data-act="wnext2">Continuar → seus dados</button>'}
+ if(w.step==3){h+='<h3>3 · Seus dados</h3><div class="grid"><div><label>Seu nome *</label><input id="w-name" value="'+esc(w.name)+'"></div>'
+  +'<div><label>Seu WhatsApp *</label><input id="w-phone" value="'+esc(w.phone)+'" placeholder="(11) 9...."></div></div>'
+  +'<h3>Resumo do pedido de orçamento</h3>'+summaryHTML(w)
+  +'<button class="btn ghost" data-act="wback" data-v="2">← Voltar</button><button class="btn" data-act="wconfirm">Enviar orçamento e reservar horário</button>'}
+ if(w.step==4){const b=S.lastBooking;h+='<div class="ok"><h3>✅ Pedido enviado (simulado)</h3><p>'+esc(b.name)+', seu orçamento foi registrado e o horário ficou reservado:</p>'+summaryHTML(b)
+  +'<p>A confirmação e o lembrete chegam no WhatsApp — veja a simulação interativa.</p></div>'
+  +'<button class="btn" data-act="tab" data-v="whats">Ver no WhatsApp simulado</button><button class="btn alt" data-act="tab" data-v="dono">Ver na agenda do dono</button><button class="btn ghost" data-act="wagain">Novo orçamento</button>'}
+ if(S.err)h+='<div class="err">'+esc(S.err)+'</div>';
+ return h+'</div>'}
+function summaryHTML(b){return '<table><tr><th>Estilo</th><td>'+esc(b.style||'-')+'</td></tr><tr><th>Ideia</th><td>'+esc(b.idea||'-')+'</td></tr><tr><th>Local / tamanho</th><td>'+esc(b.body||'-')+' · '+esc(b.size||'-')+' cm</td></tr><tr><th>'+esc(C.roomLabel)+'</th><td>'+esc(b.room||'-')+'</td></tr><tr><th>Quando</th><td>'+(b.day!=null?DAYS[b.day].label+' '+DAYS[b.day].date:'-')+' às '+esc(b.time||'-')+'</td></tr></table>'}
+function waitHTML(){if(!C.wait)return'';return '<div class="card"><h2>Lista de espera — encaixes</h2><p class="muted">Agenda cheia? Entre na fila: quando vagar um horário, a casa chama na ordem pelo WhatsApp (simulado).</p>'
+ +'<div class="grid"><div><label>Nome</label><input id="wait-name"></div><div><label>Estilo desejado</label><select id="wait-style">'+C.styles.map(s=>'<option>'+esc(s)+'</option>').join('')+'</select></div></div>'
+ +'<button class="btn" data-act="wait-add">Entrar na lista de espera</button><h3>Fila atual (demo)</h3>'
+ +(S.wait.length?S.wait.map((x,i)=>'<div class="row"><span>'+(i+1)+'º · '+esc(x.name)+' — '+esc(x.style)+'</span><button class="btn sm ghost" data-act="wait-del" data-v="'+i+'">Sair da fila</button></div>').join(''):'<p class="muted">Fila vazia.</p>')+'</div>'}
+/* ---------- TATTOO DONO ---------- */
+function ownerTattoo(){const day=S.ownDay;const todays=S.bookings.filter(b=>b.day==day);
+ let h='<div class="card"><h2>Painel do dono — agenda</h2><p class="muted">Horários livres e ocupados por '+esc(C.roomLabel.toLowerCase())+'. Clique num horário livre para lançar atendimento manual, ou bloqueie um horário. Registros fictícios + os que você criar nesta demo.</p>'
+ +'<div class="kpis"><div class="kpi"><b>'+todays.filter(b=>b.status!='cancelada').length+'</b>atendimentos no dia</div><div class="kpi"><b>'+todays.filter(b=>b.status=='pendente').length+'</b>orçamentos aguardando</div><div class="kpi"><b>'+S.wait.length+'</b>na lista de espera</div><div class="kpi"><b>'+S.stamps+'/8</b>selos do cliente demo</div></div>'
+ +'<label>Dia</label><div class="chips">'+DAYS.map((d,i)=>'<button class="chip '+(day==i?'on':'')+'" data-act="oday" data-v="'+i+'">'+d.label+' '+d.date+'</button>').join('')+'</div>'
+ +'<label>Filtrar '+esc(C.roomLabel.toLowerCase())+'</label><div class="chips">'+['Todas',...C.rooms].map(r=>'<button class="chip '+(S.ownRoom==r?'on':'')+'" data-act="oroom" data-v="'+esc(r)+'">'+esc(r)+'</button>').join('')+'</div>';
+ C.rooms.filter(r=>S.ownRoom=='Todas'||S.ownRoom==r).forEach(room=>{h+='<h3>'+esc(room)+' — '+DAYS[day].label+' '+DAYS[day].date+'</h3><div class="slotgrid">'
+  +C.times.map(t=>{const s=slotState(room,day,t);
+   if(s.st=='free')return '<button class="slot" data-act="slot-free" data-room="'+esc(room)+'" data-v="'+t+'">'+t+'<small>livre · lançar</small></button>';
+   if(s.st=='blocked')return '<button class="slot blocked" data-act="slot-unblock" data-room="'+esc(room)+'" data-v="'+t+'">'+t+'<small>bloqueado · liberar</small></button>';
+   return '<div class="slot busy">'+t+'<small>'+esc(s.b.name)+' · '+esc(s.b.status)+'</small></div>'}).join('')+'</div>'});
+ if(S.manual){const m=S.manual;h+='<div class="card" style="background:var(--soft)"><h3>Lançar atendimento manual — '+esc(m.room)+' · '+DAYS[m.day].label+' '+m.time+'</h3>'
+  +'<div class="grid"><div><label>Nome do cliente *</label><input id="m-name"></div><div><label>Estilo</label><select id="m-style">'+C.styles.map(s=>'<option>'+esc(s)+'</option>').join('')+'</select></div>'
+  +'<div><label>Local do corpo</label><input id="m-body"></div><div><label>Valor estimado (R$, fictício)</label><input id="m-price" type="number" placeholder="450"></div></div>'
+  +'<button class="btn" data-act="manual-save">Salvar na agenda</button><button class="btn alt" data-act="block-this">Bloquear este horário</button><button class="btn ghost" data-act="manual-cancel">Cancelar</button></div>'}
+ if(S.blockForm){const m=S.blockForm;h+='<div class="card" style="background:var(--soft)"><h3>Bloquear horário — '+esc(m.room)+' · '+DAYS[m.day].label+' '+m.time+'</h3><label>Motivo</label><input id="b-reason" placeholder="Ex.: almoço, compromisso, manutenção">'
+  +'<button class="btn" data-act="block-save">Bloquear</button><button class="btn ghost" data-act="block-cancel">Voltar</button></div>'}
+ h+='<p class="muted">Para bloquear um horário: clique nele (livre) e use “Bloquear este horário”. Clique num bloqueado para liberar.</p>';
+ h+='<h3>Atendimentos e orçamentos do dia</h3>'+(todays.length?todays.map(b=>bookingCard(b)).join(''):'<p class="muted">Nada neste dia ainda. Clique num horário livre acima para lançar.</p>');
+ h+='<h3>Fidelidade — validar</h3><p class="muted">Ao concluir um atendimento, o selo carimba no cartão do cliente. Você também pode validar manualmente:</p><button class="btn" data-act="stamp-validate">Validar atendimento e carimbar selo ('+S.stamps+'/8)</button>';
+ if(S.err)h+='<div class="err">'+esc(S.err)+'</div>';
+ return h+'</div>'}
+function bookingCard(b){let acts='';
+ if(b.status=='pendente')acts+='<button class="btn sm" data-act="bk-confirm" data-v="'+b.id+'">Confirmar sessão</button>';
+ if(b.status=='confirmada')acts+='<button class="btn sm" data-act="bk-done" data-v="'+b.id+'">Concluir + selo</button>';
+ if(b.status!='cancelada'&&b.status!='concluida')acts+='<button class="btn sm ghost" data-act="bk-remind" data-v="'+b.id+'">Enviar lembrete WhatsApp</button><button class="btn sm danger" data-act="bk-cancel" data-v="'+b.id+'">Cancelar</button>';
+ let rem='';if(b.status!='cancelada'&&b.status!='concluida'){const free=C.times.filter(t=>slotState(b.room,b.day,t).st=='free');
+  rem='<label style="margin-top:.4rem">Remarcar para</label><div class="chips">'+(free.length?free.map(t=>'<button class="chip" data-act="bk-move" data-v="'+b.id+'" data-t="'+t+'">'+t+'</button>').join(''):'<span class="muted">sem horário livre neste dia</span>')+'</div>'}
+ return '<div class="kcard"><div class="row" style="border:0;padding:.2rem 0"><b>'+esc(b.time)+' · '+esc(b.name)+'</b><span class="pill '+pillSt(b.status)+'">'+esc(b.status)+'</span></div>'
+ +'<div class="muted">'+esc(b.room)+' · '+esc(b.style||'')+' · '+esc(b.body||'')+' '+esc(b.size||'')+'cm'+(b.price?' · '+money(b.price)+' (fictício)':'')+'</div>'
+ +'<div class="muted">'+esc(b.idea||'')+'</div><div>'+acts+'</div>'+rem+'</div>'}
+/* ---------- FOOD CLIENTE ---------- */
+function cartItems(){return C.menu.filter(i=>(S.cart[i.id]||0)>0)}
+function cartTotal(){return cartItems().reduce((a,i)=>a+(i.price||0)*S.cart[i.id],0)}
+function menuHTML(){const cats=['Todos',...new Set(C.menu.map(i=>i.cat))];
+ const items=C.menu.filter(i=>(S.cat=='Todos'||i.cat==S.cat)&&(i.name+i.desc).toLowerCase().includes(S.search.toLowerCase()));
+ let h='<div class="card"><h2>Cardápio — peça pelo link</h2><p class="muted">'+esc(C.menuNote)+'</p>'
+ +'<label>Buscar no cardápio</label><input id="search" value="'+esc(S.search)+'" placeholder="Ex.: parmegiana, burger, salgado...">'
+ +'<div class="chips">'+cats.map(c=>'<button class="chip '+(S.cat==c?'on':'')+'" data-act="cat" data-v="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>';
+ items.forEach(i=>{const q=S.cart[i.id]||0,off=S.off[i.id];
+  h+='<div class="item"><div><b>'+esc(i.name)+'</b> <span class="pill">'+esc(i.cat)+'</span>'+(off?' <span class="pill red">esgotado hoje</span>':'')+'<div class="muted">'+esc(i.desc)+'</div><span class="price">'+money(i.price)+'</span></div>'
+  +'<div class="qty"><button data-act="qty" data-v="'+i.id+'" data-d="-1" '+(off?'disabled':'')+'>−</button><b>'+q+'</b><button data-act="qty" data-v="'+i.id+'" data-d="1" '+(off?'disabled':'')+'>+</button></div></div>'});
+ if(!items.length)h+='<p class="muted">Nada encontrado com esse termo.</p>';
+ h+='</div>';
+ const ci=cartItems();
+ h+='<div class="card" id="checkout"><h2>Seu pedido</h2>'+(ci.length?ci.map(i=>'<div class="row"><span>'+S.cart[i.id]+'× '+esc(i.name)+'</span><b>'+money(i.price==null?null:i.price*S.cart[i.id])+'</b></div>').join(''):'<p class="muted">Carrinho vazio — adicione itens acima com o botão +.</p>')
+ +'<label>Observações do pedido</label><textarea id="o-obs" rows="2" placeholder="Ex.: sem cebola, ponto da carne, tirar a salada..."></textarea>'
+ +'<div class="grid"><div><label>Seu nome *</label><input id="o-name"></div><div><label>Seu WhatsApp *</label><input id="o-phone" placeholder="(11) 9...."></div></div>'
+ +'<label>Entrega ou retirada?</label><div class="chips"><button class="chip '+(S.mode!='retirada'?'on':'')+'" data-act="mode" data-v="entrega">Entrega (+'+money(C.fee)+' demo)</button><button class="chip '+(S.mode=='retirada'?'on':'')+'" data-act="mode" data-v="retirada">Retirada no local</button></div>'
+ +(S.mode!='retirada'?'<label>Endereço de entrega *</label><input id="o-addr" placeholder="Rua, número, bairro">':'')
+ +'<label>Pagamento</label><select id="o-pay"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select>'
+ +'<p class="total">Total (itens com preço): '+money(cartTotal()+(S.mode!='retirada'&&ci.length?C.fee:0))+'</p>'
+ +'<button class="btn" data-act="order-send">Enviar pedido (simulado)</button>'
+ +(S.err?'<div class="err">'+esc(S.err)+'</div>':'')+'</div>';
+ if(ci.length)h+='<div class="cartbar"><span><b>'+ci.reduce((a,i)=>a+S.cart[i.id],0)+' item(ns)</b> · '+money(cartTotal())+'</span><button class="btn" data-act="goto-checkout">Revisar e enviar ↓</button></div>';
+ if(S.lastOrder&&S.justOrdered)h+='<div class="ok"><h3>✅ Pedido #'+S.lastOrder.id+' enviado (simulado)</h3><p>Ele já caiu na fila do dono e a confirmação está no WhatsApp simulado.</p><button class="btn" data-act="tab" data-v="whats">Ver no WhatsApp</button><button class="btn alt" data-act="tab" data-v="dono">Ver fila do dono</button></div>';
+ return h}
+/* ---------- FOOD DONO ---------- */
+function ownerFood(){const cols=['Novo','Preparando','Pronto','Entregue'];
+ let h='<div class="card"><h2>Painel do dono — fila de pedidos</h2><p class="muted">Clique para avançar o status; o cliente recebe cada mudança no WhatsApp simulado. Pedidos fictícios + os que você criar nesta demo.</p>'
+ +'<div class="kpis"><div class="kpi"><b>'+S.orders.filter(o=>o.status=='Novo').length+'</b>pedidos novos</div><div class="kpi"><b>'+S.orders.filter(o=>o.status=='Preparando').length+'</b>em preparo</div><div class="kpi"><b>'+money(S.orders.filter(o=>o.status!='Cancelado').reduce((a,o)=>a+(o.total||0),0))+'</b>em pedidos na tela</div><div class="kpi"><b>'+S.stamps+'/8</b>selos do cliente demo</div></div>'
+ +'<div class="kanban">'+cols.map(c=>'<div class="kcol"><h4>'+c+' ('+S.orders.filter(o=>o.status==c).length+')</h4>'
+   +S.orders.filter(o=>o.status==c).map(o=>orderCard(o)).join('')+'</div>').join('')+'</div>';
+ const canc=S.orders.filter(o=>o.status=='Cancelado');
+ if(canc.length)h+='<h3>Cancelados</h3>'+canc.map(o=>orderCard(o)).join('');
+ h+='<h3>Lançar pedido manual (balcão/telefone)</h3><div class="grid"><div><label>Nome</label><input id="mo-name"></div><div><label>Item</label><select id="mo-item">'+C.menu.map(i=>'<option value="'+i.id+'">'+esc(i.name)+'</option>').join('')+'</select></div>'
+ +'<div><label>Quantidade</label><input id="mo-qty" type="number" value="1" min="1"></div><div><label>Modo</label><select id="mo-mode"><option>Retirada</option><option>Entrega</option></select></div></div>'
+ +'<button class="btn" data-act="manual-order">Lançar na fila</button>';
+ h+='<h3>Cardápio — pausar item esgotado</h3>'+C.menu.map(i=>'<div class="row"><span>'+esc(i.name)+' <span class="muted">'+money(i.price)+'</span></span><button class="btn sm '+(S.off[i.id]?'':'ghost')+'" data-act="toggle-off" data-v="'+i.id+'">'+(S.off[i.id]?'Reativar item':'Marcar esgotado')+'</button></div>').join('');
+ h+='<h3>Fidelidade — validar</h3><p class="muted">Pedido entregue carimba selo automaticamente. Validação manual:</p><button class="btn" data-act="stamp-validate">Validar pedido e carimbar selo ('+S.stamps+'/8)</button>';
+ if(S.err)h+='<div class="err">'+esc(S.err)+'</div>';
+ return h+'</div>'}
+function orderCard(o){const next={'Novo':'Aceitar e preparar','Preparando':'Marcar pronto','Pronto':'Marcar entregue'}[o.status];
+ return '<div class="kcard"><div class="row" style="border:0;padding:.2rem 0"><b>#'+o.id+' · '+esc(o.name)+'</b><span class="pill '+pillSt(o.status)+'">'+esc(o.status)+'</span></div>'
+ +'<div class="muted">'+o.items.map(i=>i.q+'× '+esc(i.n)).join('<br>')+'</div>'
+ +'<div class="muted">'+esc(o.mode)+' · '+esc(o.pay||'')+(o.obs?' · Obs.: '+esc(o.obs):'')+'</div><b>'+money(o.total)+'</b><div>'
+ +(next?'<button class="btn sm" data-act="order-next" data-v="'+o.id+'">'+next+'</button>':'')
+ +(o.status!='Entregue'&&o.status!='Cancelado'?'<button class="btn sm danger" data-act="order-cancel" data-v="'+o.id+'">Cancelar</button>':'')+'</div></div>'}
+/* ---------- DASHBOARD / FIDELIDADE / WHATS ---------- */
+function dashHTML(){const d=C.dash;const max=Math.max(...d.week.map(x=>x[1]));
+ return '<div class="card"><h2>Dashboard de vendas — só do dono</h2><p class="muted">Separado da tela do cliente. Números fictícios de demonstração, para mostrar a organização que a casa passa a enxergar.</p>'
+ +'<div class="kpis">'+d.kpis.map(k=>'<div class="kpi"><b>'+esc(k[1])+'</b>'+esc(k[0])+'</div>').join('')+'</div>'
+ +'<h3>'+esc(d.weekTitle)+'</h3><div class="bars">'+d.week.map(x=>'<div class="bar"><b>'+x[1]+'</b><i style="height:'+Math.round(x[1]/max*120)+'px"></i>'+x[0]+'</div>').join('')+'</div>'
+ +'<div class="grid2"><div><h3>'+esc(d.topTitle)+'</h3>'+d.top.map(t=>'<div class="hbar"><div class="row" style="border:0;padding:.15rem 0"><span>'+esc(t[0])+'</span><b>'+t[1]+'</b></div><div class="track"><div class="fill" style="width:'+t[2]+'%"></div></div></div>').join('')+'</div>'
+ +'<div><h3>Horários de pico e operação</h3><table>'+d.ops.map(o=>'<tr><th>'+esc(o[0])+'</th><td>'+esc(o[1])+'</td></tr>').join('')+'</table></div></div>'
+ +'<h3>Leitura rápida (demo)</h3><p>'+esc(d.insight)+'</p></div>'}
+function fidelityHTML(){return '<div class="card"><h2>Cartão fidelidade</h2><p><b>Benefício:</b> ao completar 8 selos, '+esc(C.benefit)+' <span class="muted">(benefício de exemplo — a casa define as regras finais)</span></p>'
+ +'<p class="muted">Cada atendimento/pedido concluído nesta demo carimba 1 selo, com validação do dono. Você está com <b>'+S.stamps+' de 8</b> selos.</p>'
+ +'<div class="stamps">'+[...Array(8)].map((_,i)=>'<div class="stamp '+(i<S.stamps?'full':'')+' '+(S.popStamp&&i==S.stamps-1?'pop':'')+'">'+(i<S.stamps?'★':'')+'</div>').join('')+'</div>'
+ +(S.stamps>=8?'<div class="ok">🎉 Cartão completo! Benefício liberado: '+esc(C.benefit)+'.<br><button class="btn" data-act="redeem">Resgatar benefício (demo)</button></div>'
+  :'<button class="btn" data-act="tab" data-v="cliente">'+(C.type=='tattoo'?'Agendar e ganhar selo':'Pedir e ganhar selo')+'</button><button class="btn alt" data-act="tab" data-v="dono">Validar no painel do dono</button>')
+ +'<h3>Histórico de selos (demo)</h3>'+S.stampHist.map(x=>'<div class="row"><span>★ '+esc(x)+'</span></div>').join('')
+ +'<h3>Clientes perto do prêmio (fictício)</h3><div class="row"><span>Cliente A</span><b>7 de 8 selos</b></div><div class="row"><span>Cliente B</span><b>6 de 8 selos</b></div><div class="row"><span>Cliente C</span><b>6 de 8 selos</b></div></div>'}
+function whatsHTML(){let quick='';
+ if(C.type=='tattoo'&&S.lastBooking&&S.lastBooking.status!='cancelada'&&S.lastBooking.status!='concluida')
+  quick='<div class="quick"><button data-act="wa-confirm">✅ Confirmar presença</button><button data-act="wa-resched">🕐 Quero remarcar</button><button data-act="wa-cancel">❌ Cancelar</button></div>';
+ if(C.type=='food'&&S.lastOrder&&S.lastOrder.status!='Entregue'&&S.lastOrder.status!='Cancelado')
+  quick='<div class="quick"><button data-act="wa-status">📦 Qual o status do meu pedido?</button><button data-act="wa-thanks">🙏 Obrigado!</button></div>';
+ return '<div class="card"><h2>WhatsApp simulado — interativo</h2><p class="muted">É assim que o cliente recebe confirmação, lembrete e status. Use os botões da conversa: eles respondem aqui e refletem na agenda/fila do dono. Nenhum envio real.</p>'
+ +'<div class="phone"><div class="phone-head">'+esc(C.short)+' · online (simulado)</div>'
+ +S.chat.map(m=>'<div class="msg '+(m.from=='eu'?'me':'')+'">'+esc(m.text)+'<small>'+(m.from=='eu'?'você ✓✓':'agora')+'</small></div>').join('')
+ +quick+'</div></div>'}
+function render(){document.getElementById('nav').innerHTML=tabs();S.err=S.err||'';let body='';
+ if(S.tab=='cliente')body=gallery()+(C.type=='tattoo'?wizHTML()+waitHTML():menuHTML());
+ if(S.tab=='dono')body=C.type=='tattoo'?ownerTattoo():ownerFood();
+ if(S.tab=='dash')body=dashHTML();
+ if(S.tab=='fidelidade')body=fidelityHTML();
+ if(S.tab=='whats')body=whatsHTML();
+ $('#app').innerHTML=body;S.popStamp=false;
+ const f=$('#w-file');if(f)f.onchange=()=>{const file=f.files[0];if(file){const img=document.createElement('img');img.src=URL.createObjectURL(file);img.style.cssText='max-width:220px;border-radius:14px;margin-top:.5rem';$('#w-preview').innerHTML='';$('#w-preview').appendChild(img)}};
+ const se=$('#search');if(se)se.oninput=()=>{S.search=se.value;const p=se.selectionStart;render();const n=$('#search');n.focus();n.setSelectionRange(p,p)}}
+function val(id){const e=$(id);return e?e.value.trim():''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;S.err='';
+ const W=S.wiz;
+ if(a=='tab'){S.tab=v}
+ if(a=='wstyle')W.style=v; if(a=='wroom'){W.room=v;W.time=''} if(a=='wday'){W.day=+v;W.time=''} if(a=='wtime')W.time=v;
+ if(a=='wback')W.step=+v;
+ if(a=='wnext1'){W.idea=val('#w-idea');W.body=val('#w-body');W.size=val('#w-size');W.ref=val('#w-ref');
+  if(!W.style)S.err='Escolha um estilo para continuar.';else if(!W.idea||!W.body||!W.size)S.err='Preencha ideia, local do corpo e tamanho.';else W.step=2}
+ if(a=='wnext2'){if(!W.time)S.err='Escolha um horário livre para continuar.';else W.step=3}
+ if(a=='wconfirm'){W.name=val('#w-name');W.phone=val('#w-phone');
+  if(!W.name||!W.phone)S.err='Preencha seu nome e WhatsApp.';
+  else{const bk={id:Date.now(),name:W.name,style:W.style,idea:W.idea,body:W.body,size:W.size,room:W.room,day:W.day,time:W.time,status:'pendente',price:null};
+   S.bookings.push(bk);S.lastBooking=bk;W.step=4;
+   chat('eu','Oi! Acabei de pedir um orçamento pelo link: '+bk.style+', '+bk.body+' '+bk.size+'cm, '+DAYS[bk.day].label+' às '+bk.time+' ('+bk.room+').');
+   chat('loja','Recebido, '+bk.name+'! ✅ Seu orçamento entrou na nossa agenda e o horário ficou reservado. Confirmamos o valor por aqui e te lembramos antes da sessão. Qualquer mudança, é só chamar.');}}
+ if(a=='wagain'){S.wiz={step:1,style:'',idea:'',body:'',size:'',ref:'',room:C.rooms[0],day:1,time:'',name:'',phone:''}}
+ if(a=='wait-add'){const n=val('#wait-name');if(!n)S.err='Informe seu nome para entrar na fila.';
+  else{S.wait.push({name:n,style:val('#wait-style')});chat('loja',n+', você entrou na lista de espera (posição '+S.wait.length+'). Quando vagar um horário, chamamos você por aqui. 🔔')}}
+ if(a=='wait-del')S.wait.splice(+v,1);
+ if(a=='oday')S.ownDay=+v; if(a=='oroom')S.ownRoom=v;
+ if(a=='slot-free'){S.manual={room:b.dataset.room,day:S.ownDay,time:v};S.blockForm=null}
+ if(a=='manual-cancel')S.manual=null;
+ if(a=='manual-save'){const n=val('#m-name');if(!n)S.err='Informe o nome do cliente.';
+  else{S.bookings.push({id:Date.now(),name:n,style:val('#m-style'),body:val('#m-body'),size:'',idea:'Lançado manualmente pelo dono (demo)',room:S.manual.room,day:S.manual.day,time:S.manual.time,status:'confirmada',price:+val('#m-price')||null});S.manual=null}}
+ if(a=='block-open'){S.blockForm={room:C.rooms[0],day:S.ownDay,time:C.times[0]};S.msg='Escolha o horário clicando num slot livre depois de fechar este aviso.';S.err='Para bloquear: clique em "Voltar", depois clique no horário livre desejado e use o botão de bloqueio abaixo da agenda.'}
+ if(a=='block-cancel')S.blockForm=null;
+ if(a=='block-this'&&S.manual){S.blocks.push({room:S.manual.room,day:S.manual.day,time:S.manual.time});S.manual=null}
+ if(a=='slot-unblock')S.blocks=S.blocks.filter(x=>!(x.room==b.dataset.room&&x.day==S.ownDay&&x.time==v));
+ if(a=='bk-confirm'){const bk=S.bookings.find(x=>x.id==v);bk.status='confirmada';S.lastBooking=bk;
+  chat('loja','Olá, '+bk.name+'! Sua sessão está CONFIRMADA: '+DAYS[bk.day].label+' '+DAYS[bk.day].date+' às '+bk.time+', '+bk.room+'. Chegue 10 min antes. Te lembramos na véspera. 🖤')}
+ if(a=='bk-done'){const bk=S.bookings.find(x=>x.id==v);bk.status='concluida';stampAdd('Sessão concluída de '+bk.name);
+  chat('loja','Sessão concluída, '+bk.name+'! Você ganhou 1 selo de fidelidade ★ ('+S.stamps+'/8). Cuide da cicatrização e qualquer dúvida chama aqui.')}
+ if(a=='bk-cancel'){const bk=S.bookings.find(x=>x.id==v);bk.status='cancelada';
+  chat('loja','Sua sessão de '+DAYS[bk.day].label+' às '+bk.time+' foi cancelada e o horário foi liberado. Quer remarcar? É só responder aqui.')}
+ if(a=='bk-remind'){const bk=S.bookings.find(x=>x.id==v);S.lastBooking=bk;
+  chat('loja','Lembrete ⏰ '+bk.name+', sua sessão é '+DAYS[bk.day].label+' '+DAYS[bk.day].date+' às '+bk.time+' ('+bk.room+'). Confirma presença nos botões abaixo?')}
+ if(a=='bk-move'){const bk=S.bookings.find(x=>x.id==v);bk.time=b.dataset.t;
+  chat('loja','Horário remarcado ✅ '+bk.name+', sua sessão agora é '+DAYS[bk.day].label+' às '+bk.time+' ('+bk.room+').')}
+ if(a=='wa-confirm'&&S.lastBooking){chat('eu','Confirmo presença ✅');S.lastBooking.status='confirmada';
+  chat('loja','Presença confirmada! Te esperamos '+DAYS[S.lastBooking.day].label+' às '+S.lastBooking.time+'. 🖤')}
+ if(a=='wa-resched'&&S.lastBooking){chat('eu','Preciso remarcar 🕐');
+  const free=C.times.filter(t=>slotState(S.lastBooking.room,S.lastBooking.day,t).st=='free');
+  chat('loja',free.length?'Sem problema! Horários livres no mesmo dia: '+free.join(', ')+'. O dono remarca na agenda e confirma aqui.':'Sem problema! O dono vai te oferecer os próximos horários livres por aqui.')}
+ if(a=='wa-cancel'&&S.lastBooking){chat('eu','Preciso cancelar ❌');S.lastBooking.status='cancelada';
+  chat('loja','Cancelado, sem problema. O horário foi liberado na agenda. Quando quiser, agenda de novo pelo link.')}
+ /* food */
+ if(a=='cat')S.cat=v; if(a=='mode')S.mode=v;
+ if(a=='qty'){const id=+v;S.cart[id]=Math.max(0,(S.cart[id]||0)+(+b.dataset.d));S.justOrdered=false}
+ if(a=='goto-checkout'){const el=$('#checkout');if(el)el.scrollIntoView({behavior:'smooth'});return}
+ if(a=='order-send'){const ci=cartItems(),name=val('#o-name'),phone=val('#o-phone'),addr=val('#o-addr');
+  if(!ci.length)S.err='Adicione pelo menos um item ao pedido.';
+  else if(!name||!phone)S.err='Preencha seu nome e WhatsApp.';
+  else if(S.mode!='retirada'&&!addr)S.err='Informe o endereço de entrega ou escolha retirada.';
+  else{const o={id:200+S.orders.length+1,name,items:ci.map(i=>({n:i.name,q:S.cart[i.id]})),total:cartTotal()+(S.mode!='retirada'?C.fee:0),
+    status:'Novo',mode:S.mode=='retirada'?'Retirada':'Entrega',pay:val('#o-pay'),obs:val('#o-obs')};
+   S.orders.unshift(o);S.lastOrder=o;S.justOrdered=true;S.cart={};
+   chat('eu','Oi! Fiz o pedido #'+o.id+' pelo link: '+o.items.map(i=>i.q+'× '+i.n).join(', ')+' ('+o.mode+').');
+   chat('loja','Pedido #'+o.id+' recebido, '+name+'! ✅ Total '+money(o.total)+' · '+o.pay+'. Já entrou na nossa fila e te avisamos a cada etapa por aqui.');}}
+ if(a=='order-next'){const o=S.orders.find(x=>x.id==v);
+  o.status={'Novo':'Preparando','Preparando':'Pronto','Pronto':'Entregue'}[o.status];S.lastOrder=o;
+  const txt={'Preparando':'Seu pedido #'+o.id+' foi aceito e já está em preparo 👨‍🍳','Pronto':o.mode=='Entrega'?'Pedido #'+o.id+' pronto e saindo para entrega 🛵':'Pedido #'+o.id+' pronto para retirada no balcão ✅','Entregue':'Pedido #'+o.id+' entregue. Bom apetite! Você ganhou 1 selo de fidelidade ★ ('+(Math.min(8,S.stamps+1))+'/8)'}[o.status];
+  if(o.status=='Entregue')stampAdd('Pedido #'+o.id+' entregue');
+  chat('loja',txt)}
+ if(a=='order-cancel'){const o=S.orders.find(x=>x.id==v);o.status='Cancelado';
+  chat('loja','Pedido #'+o.id+' cancelado. Se foi engano, é só pedir de novo pelo link.')}
+ if(a=='manual-order'){const n=val('#mo-name')||'Cliente balcão';const item=C.menu.find(i=>i.id==+val('#mo-item'))||C.menu[0];const q=Math.max(1,+val('#mo-qty')||1);
+  S.orders.unshift({id:200+S.orders.length+1,name:n,items:[{n:item.name,q}],total:item.price==null?null:item.price*q,status:'Novo',mode:val('#mo-mode'),pay:'No local',obs:'Lançado manualmente (demo)'})}
+ if(a=='toggle-off')S.off[v]=!S.off[v];
+ if(a=='wa-status'&&S.lastOrder){chat('eu','Qual o status do meu pedido? 📦');
+  chat('loja','Pedido #'+S.lastOrder.id+': status atual é "'+S.lastOrder.status+'". Te avisamos aqui a cada mudança.')}
+ if(a=='wa-thanks'){chat('eu','Obrigado! 🙏');chat('loja','A gente que agradece! Volte sempre 🖤')}
+ if(a=='stamp-validate'){stampAdd('Validação manual do dono');chat('loja','Selo de fidelidade carimbado ★ Você está com '+S.stamps+'/8 selos.')}
+ if(a=='redeem'){S.stamps=0;S.stampHist.unshift('Benefício resgatado (demo) — cartão reiniciado');
+  chat('loja','Benefício de fidelidade resgatado 🎉 Cartão reiniciado: bora juntar os próximos 8 selos!')}
+ render()});
+/* bloqueio direto: duplo clique em slot livre bloqueia */
+document.addEventListener('dblclick',e=>{const b=e.target.closest('[data-act="slot-free"]');if(!b)return;
+ S.blocks.push({room:b.dataset.room,day:S.ownDay,time:b.dataset.v});S.manual=null;render()});
+render();
 </script></body></html>
